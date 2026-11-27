@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como fazer PROCV no Excel: passo a passo com exemplos | Excel na Prática</title><meta name="description" content="Aprenda a usar a função PROCV no Excel com exemplos simples, os erros mais comuns (#N/D) e quando trocar pelo PROCX."><link rel="canonical" href="https://rodrigoanunes19-boop.github.io/excel-na-pratica/como-fazer-procv-no-excel.html"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="in"><a class="logo" href="index.html">Excel<span>na Prática</span></a>
+<nav><a href="como-fazer-procv-no-excel.html">PROCV</a><a href="tabela-dinamica-excel-passo-a-passo.html">Tabela dinâmica</a><a href="atalhos-do-excel.html">Atalhos</a><a href="curso-pacote-office-online-vale-a-pena.html">Cursos</a></nav></div></header>
+<main><div class="in">
+<h1>Como fazer PROCV no Excel (passo a passo, com exemplos)</h1>
+<p class="meta">Atualizado em novembro de 2026 · 7 min de leitura</p>
+<p class="disc">Este site tem links de afiliado: se você comprar um curso por eles, podemos receber uma comissão, sem custo extra para você. Isso não muda o conteúdo dos tutoriais. <a href="aviso-de-afiliado.html">Saiba mais</a>.</p>
+<div class="box"><b>Resumo:</b> o PROCV procura um valor na primeira coluna de uma tabela e devolve a informação de outra coluna da mesma linha. A fórmula básica é <code>=PROCV(valor; tabela; coluna; FALSO)</code>.</div>
+<h2>Para que serve o PROCV</h2>
+<p>Imagine uma planilha com o código de cada produto e outra com os preços. Em vez de procurar um por um, o PROCV busca o código e traz o preço automaticamente. É uma das funções mais pedidas em entrevistas de emprego e no dia a dia de escritório.</p>
+<h2>A sintaxe</h2>
+<pre>=PROCV(valor_procurado; matriz_tabela; núm_índice_coluna; [procurar_intervalo])</pre>
+<table><tr><th>Argumento</th><th>O que é</th></tr>
+<tr><td><b>valor_procurado</b></td><td>O que você quer encontrar (ex.: o código na célula A2).</td></tr>
+<tr><td><b>matriz_tabela</b></td><td>O intervalo onde está a informação. O valor procurado precisa estar na <b>primeira coluna</b> desse intervalo.</td></tr>
+<tr><td><b>núm_índice_coluna</b></td><td>O número da coluna (contando a partir da primeira do intervalo) que tem a resposta.</td></tr>
+<tr><td><b>procurar_intervalo</b></td><td>Use <code>FALSO</code> para correspondência exata. É o que você quer em 99% dos casos.</td></tr></table>
+<h2>Exemplo prático</h2>
+<p>Na aba <b>Produtos</b>, a coluna A tem o código e a coluna C tem o preço (linhas 2 a 200). Na aba <b>Pedidos</b>, o código está em A2. Para trazer o preço:</p>
+<pre>=PROCV(A2; Produtos!$A$2:$C$200; 3; FALSO)</pre>
+<p>O <code>3</code> significa "terceira coluna do intervalo" (A=1, B=2, C=3). Os cifrões travam o intervalo para você poder arrastar a fórmula para baixo sem que ele "ande" (atalho: selecione o intervalo dentro da fórmula e aperte <kbd>F4</kbd>).</p>
+<h2>Os erros mais comuns</h2>
+<h3>#N/D</h3>
+<ul><li>O valor realmente não existe na primeira coluna da tabela.</li>
+<li>Há espaços sobrando ("A100 " é diferente de "A100"). Use <code>=ARRUMAR(A2)</code> para limpar.</li>
+<li>Número salvo como texto de um lado e como número do outro. Converta tudo para o mesmo tipo.</li></ul>
+<p>Para mostrar uma mensagem amigável em vez do erro: <code>=SEERRO(PROCV(A2; Produtos!$A$2:$C$200; 3; FALSO); "Não encontrado")</code></p>
+<h3>Resultado errado (mas sem erro)</h3>
+<p>Quase sempre é o último argumento vazio ou <code>VERDADEIRO</code>. Sem o <code>FALSO</code>, o Excel faz uma busca aproximada e pode devolver a linha errada.</p>
+<h3>#REF!</h3>
+<p>O número da coluna é maior que a quantidade de colunas do intervalo. Se o intervalo é A:C, o máximo é 3.</p>
+<h2>PROCV ou PROCX?</h2>
+<p>No Excel 365 e no Excel 2021 em diante existe o <b>PROCX</b>, que resolve as limitações do PROCV: procura em qualquer coluna (não só na primeira), não quebra se você inserir colunas e já tem tratamento de "não encontrado".</p>
+<pre>=PROCX(A2; Produtos!A:A; Produtos!C:C; "Não encontrado")</pre>
+<p>Se a sua empresa usa uma versão mais antiga, o PROCV continua sendo o padrão, por isso vale dominar os dois.</p>
+<div class="cta"><b>Quer aprender Excel, Word e PowerPoint do básico ao avançado?</b><br>Um curso online completo, com 90 horas de aulas práticas, certificado e acesso vitalício, avaliado com 4,8 estrelas por alunos na Hotmart.<br><a class="btn" href="https://go.hotmart.com/I108693518V" rel="sponsored nofollow noopener" target="_blank">Ver o curso de Pacote Office →</a></div>
+<h2>Leia também</h2>
+<p><a href="tabela-dinamica-excel-passo-a-passo.html">Tabela dinâmica no Excel, passo a passo</a> · <a href="atalhos-do-excel.html">Os atalhos do Excel que mais economizam tempo</a></p>
+
+</div></main>
+<footer><div class="in"><a href="sobre.html">Sobre</a><a href="aviso-de-afiliado.html">Aviso de afiliado</a><a href="privacidade.html">Privacidade</a><p>© 2026 Excel na Prática · site independente, sem vínculo com a Microsoft.</p></div></footer>
+</body></html>

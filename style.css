@@ -1,0 +1,18 @@
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1c1f1d;--mut:#5f6661;--acc:#1d6f42;--acc2:#e8f3ec;--line:#e3e1da;--warn:#fff6e0}
+@media (prefers-color-scheme:dark){:root{--bg:#141614;--card:#1d201d;--ink:#e9ece9;--mut:#a3aaa5;--acc:#5ec58c;--acc2:#1f3328;--line:#2f332f;--warn:#2e2816}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,Segoe UI,Roboto,sans-serif}
+.in{max-width:780px;margin:0 auto;padding:0 18px}header{border-bottom:1px solid var(--line);background:var(--card)}
+header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px}
+.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}.logo span{color:var(--acc)}
+nav a{color:var(--mut);text-decoration:none;margin-left:16px;font-size:15px}nav a:hover{color:var(--acc)}
+main{padding:28px 0 56px}h1{font-size:32px;line-height:1.2;margin:8px 0}h2{font-size:23px;margin:36px 0 10px}h3{font-size:19px;margin:24px 0 8px}
+a{color:var(--acc)}.meta{color:var(--mut);font-size:14px}.disc{font-size:13px;color:var(--mut);border-left:3px solid var(--line);padding-left:10px}
+.box{background:var(--acc2);border-radius:10px;padding:14px 16px;margin:18px 0}.box.warn{background:var(--warn)}
+code,kbd{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--acc2);padding:2px 6px;border-radius:5px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:var(--acc2)}
+.cta{display:block;background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:16px 18px;margin:26px 0}
+.btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;padding:11px 18px;border-radius:9px;text-decoration:none;margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink)}.card b{display:block;margin-bottom:4px}.card span{color:var(--mut);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:22px 0}footer a{color:var(--mut);margin-right:14px}

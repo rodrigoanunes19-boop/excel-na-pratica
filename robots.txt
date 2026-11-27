@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rodrigoanunes19-boop.github.io/excel-na-pratica/sitemap.xml

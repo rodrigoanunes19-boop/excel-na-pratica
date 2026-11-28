@@ -1,0 +1,67 @@
+TITLE: Função SE no Excel: como usar, SE aninhado e exemplos | Excel na Prática
+DESC: Aprenda a usar a função SE no Excel com exemplos de escritório, SE aninhado, E/OU e os erros mais comuns, passo a passo.
+---
+<h1>Função SE no Excel: como usar, com exemplos práticos</h1>
+<p class="meta">Atualizado em novembro de 2026 · 7 min de leitura</p>
+{{DISC}}
+<div class="box"><b>Resumo:</b> a função SE faz um teste e devolve um resultado se ele for verdadeiro e outro se for falso. A fórmula básica é <code>=SE(teste; valor_se_verdadeiro; valor_se_falso)</code>.</div>
+<h2>Para que serve a função SE</h2>
+<p>O SE permite que a planilha "tome decisões". Exemplos comuns no trabalho: marcar um aluno como Aprovado ou Reprovado, avisar se uma conta está vencida, calcular comissão só para quem bateu a meta ou mostrar "Em estoque" ou "Repor".</p>
+<h2>A sintaxe</h2>
+<pre>=SE(teste_lógico; valor_se_verdadeiro; [valor_se_falso])</pre>
+<table><tr><th>Argumento</th><th>O que é</th></tr>
+<tr><td><b>teste_lógico</b></td><td>A condição, como <code>B2&gt;=7</code> ou <code>C2="Pago"</code>.</td></tr>
+<tr><td><b>valor_se_verdadeiro</b></td><td>O que aparece quando a condição é verdadeira.</td></tr>
+<tr><td><b>valor_se_falso</b></td><td>O que aparece quando a condição é falsa.</td></tr></table>
+<p>No Excel em português, os argumentos são separados por ponto e vírgula (<code>;</code>). Textos sempre vão entre aspas.</p>
+<h2>Operadores de comparação</h2>
+<table><tr><th>Operador</th><th>Significado</th></tr>
+<tr><td><code>=</code></td><td>igual a</td></tr>
+<tr><td><code>&lt;&gt;</code></td><td>diferente de</td></tr>
+<tr><td><code>&gt;</code> e <code>&lt;</code></td><td>maior que e menor que</td></tr>
+<tr><td><code>&gt;=</code> e <code>&lt;=</code></td><td>maior ou igual e menor ou igual</td></tr></table>
+<h2>Exemplo 1: aprovado ou reprovado</h2>
+<p>Com a média do aluno na célula B2 e a nota mínima 7:</p>
+<pre>=SE(B2&gt;=7; "Aprovado"; "Reprovado")</pre>
+<p>Digite na primeira linha e arraste a alça de preenchimento (o quadradinho no canto da célula) para copiar para as outras.</p>
+<h2>Exemplo 2: comissão por meta</h2>
+<p>Se as vendas estão em B2 e a meta é R$ 10.000, o vendedor ganha 5% de comissão; senão, nada:</p>
+<pre>=SE(B2&gt;=10000; B2*0,05; 0)</pre>
+<p>Dica: em vez de escrever a meta dentro da fórmula, coloque-a numa célula (por exemplo, F1) e use <code>=SE(B2&gt;=$F$1; B2*0,05; 0)</code>. Assim, se a meta mudar, você altera um só lugar.</p>
+<h2>SE com várias condições: SE aninhado</h2>
+<p>Quando há mais de dois resultados, você coloca um SE dentro do outro. Exemplo: média 7 ou mais é Aprovado, entre 5 e 6,99 é Recuperação, abaixo de 5 é Reprovado:</p>
+<pre>=SE(B2&gt;=7; "Aprovado"; SE(B2&gt;=5; "Recuperação"; "Reprovado"))</pre>
+<p>O Excel lê da esquerda para a direita: se a primeira condição for verdadeira, para ali. Se não, testa a próxima. Por isso a ordem importa: comece sempre do caso mais restritivo.</p>
+<p>Se tiver muitos níveis, a fórmula fica difícil de ler. Nas versões mais novas (Excel 2019 e Microsoft 365) existe a função <b>SES</b>, que organiza o mesmo raciocínio sem tantos parênteses. Em outros casos, uma tabela de faixas com PROCV costuma ser mais prática.</p>
+<h2>SE com E e OU</h2>
+<p>Para testar mais de uma condição ao mesmo tempo, combine o SE com <code>E</code> e <code>OU</code>:</p>
+<ul><li><b>E</b>: todas as condições precisam ser verdadeiras.</li>
+<li><b>OU</b>: basta uma ser verdadeira.</li></ul>
+<pre>=SE(E(B2&gt;=7; C2&gt;=75); "Aprovado"; "Reprovado")</pre>
+<p>Aqui, o aluno só é aprovado se tiver média de 7 ou mais <b>e</b> frequência de pelo menos 75%.</p>
+<pre>=SE(OU(D2="Vencido"; D2="Atrasado"); "Cobrar"; "OK")</pre>
+<h2>SE para evitar células vazias e erros</h2>
+<p>Para deixar a célula em branco quando não há dado, use aspas vazias:</p>
+<pre>=SE(A2=""; ""; B2*C2)</pre>
+<p>Para esconder erros de outra fórmula, existe a função <code>SEERRO</code>, que é mais simples que montar um SE para isso.</p>
+<h2>Erros mais comuns</h2>
+<ul>
+<li><b>Esquecer as aspas no texto:</b> <code>=SE(B2&gt;=7; Aprovado; ...)</code> gera <code>#NOME?</code>. O correto é <code>"Aprovado"</code>.</li>
+<li><b>Usar vírgula em vez de ponto e vírgula:</b> no Excel em português, o separador padrão é <code>;</code>.</li>
+<li><b>Parênteses faltando no SE aninhado:</b> cada SE aberto precisa de um parêntese fechando no final.</li>
+<li><b>Números salvos como texto:</b> a comparação <code>B2&gt;=7</code> falha se o 7 estiver como texto. Converta os dados para número.</li>
+<li><b>Ordem errada das condições:</b> se você testar <code>&gt;=5</code> antes de <code>&gt;=7</code>, todo mundo acima de 5 cai na primeira condição.</li>
+<li><b>Esquecer o valor se falso:</b> sem ele, o Excel devolve <code>FALSO</code> na célula quando a condição não é atendida.</li>
+</ul>
+<h2>Passo a passo rápido</h2>
+<ol>
+<li>Clique na célula onde o resultado vai aparecer.</li>
+<li>Digite <code>=SE(</code> e escreva a condição, como <code>B2&gt;=7</code>.</li>
+<li>Coloque <code>;</code> e o resultado para quando for verdadeiro.</li>
+<li>Coloque <code>;</code> e o resultado para quando for falso, feche o parêntese e aperte <kbd>Enter</kbd>.</li>
+<li>Arraste a fórmula para baixo para aplicar às demais linhas.</li>
+</ol>
+<p>Treine com uma lista sua: contas a pagar (vencida ou em dia), estoque (repor ou ok) ou metas de vendas. É o jeito mais rápido de fixar.</p>
+{{CTA}}
+<h2>Leia também</h2>
+<p><a href="como-fazer-procv-no-excel.html">Como fazer PROCV</a> · <a href="tabela-dinamica-excel-passo-a-passo.html">Tabela dinâmica passo a passo</a> · <a href="atalhos-do-excel.html">25 atalhos do Excel</a></p>

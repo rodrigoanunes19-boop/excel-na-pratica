@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOMASE e SOMASES no Excel: como usar, com exemplos | Excel na Prática</title><meta name="description" content="Aprenda a somar valores com condição no Excel usando SOMASE e SOMASES, com exemplos de escritório, passo a passo e erros comuns."><link rel="canonical" href="https://rodrigoanunes19-boop.github.io/excel-na-pratica/somase-somases-excel.html"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="in"><a class="logo" href="index.html">Excel<span>na Prática</span></a>
+<nav><a href="como-fazer-procv-no-excel.html">PROCV</a><a href="tabela-dinamica-excel-passo-a-passo.html">Tabela dinâmica</a><a href="atalhos-do-excel.html">Atalhos</a><a href="curso-pacote-office-online-vale-a-pena.html">Cursos</a></nav></div></header>
+<main><div class="in">
+<h1>SOMASE e SOMASES no Excel: como somar com condição</h1>
+<p class="meta">Atualizado em novembro de 2026 · 7 min de leitura</p>
+<p class="disc">Este site tem links de afiliado: se você comprar um curso por eles, podemos receber uma comissão, sem custo extra para você. Isso não muda o conteúdo dos tutoriais. <a href="aviso-de-afiliado.html">Saiba mais</a>.</p>
+<div class="box"><b>Resumo:</b> use <code>SOMASE</code> para somar valores que atendem a <b>um</b> critério e <code>SOMASES</code> para somar valores que atendem a <b>vários</b> critérios ao mesmo tempo. Exemplo: <code>=SOMASE(A2:A100; "Maria"; C2:C100)</code>.</div>
+<h2>Para que servem</h2>
+<p>A função <code>SOMA</code> soma tudo. Mas no trabalho quase sempre você quer somar só uma parte: as vendas de um vendedor, as despesas de um mês, os pedidos de uma região. É para isso que existem o SOMASE e o SOMASES.</p>
+<h2>SOMASE: um critério</h2>
+<pre>=SOMASE(intervalo; critério; [intervalo_soma])</pre>
+<table><tr><th>Argumento</th><th>O que é</th></tr>
+<tr><td><b>intervalo</b></td><td>A coluna onde o Excel vai procurar o critério.</td></tr>
+<tr><td><b>critério</b></td><td>O que deve ser encontrado, como <code>"Maria"</code> ou <code>"&gt;1000"</code>.</td></tr>
+<tr><td><b>intervalo_soma</b></td><td>A coluna com os valores a somar. Se for omitido, o Excel soma o próprio intervalo.</td></tr></table>
+<h3>Exemplo 1: vendas de um vendedor</h3>
+<p>Imagine uma planilha com o vendedor na coluna A, a região na coluna B e o valor da venda na coluna C. Para somar as vendas da Maria:</p>
+<pre>=SOMASE(A2:A100; "Maria"; C2:C100)</pre>
+<p>Melhor ainda: digite o nome em uma célula (por exemplo, F1) e use <code>=SOMASE(A2:A100; F1; C2:C100)</code>. Trocando o nome em F1, o total muda sozinho.</p>
+<h3>Exemplo 2: somar valores maiores que um número</h3>
+<p>Para somar apenas as vendas acima de R$ 1.000:</p>
+<pre>=SOMASE(C2:C100; "&gt;1000")</pre>
+<p>Aqui o intervalo e o intervalo de soma são o mesmo, então o terceiro argumento pode ser omitido. Operadores como <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> e <code>&lt;&gt;</code> sempre vão entre aspas, junto com o número.</p>
+<h3>Exemplo 3: comparar com uma célula</h3>
+<p>Se o limite estiver em F2, junte o operador com a célula usando o <code>&amp;</code>:</p>
+<pre>=SOMASE(C2:C100; "&gt;"&amp;F2)</pre>
+<h3>Coringas para textos parecidos</h3>
+<p>No critério de texto, o asterisco <code>*</code> vale por qualquer quantidade de letras. Para somar tudo o que começa com "Filial":</p>
+<pre>=SOMASE(B2:B100; "Filial*"; C2:C100)</pre>
+<h2>SOMASES: vários critérios</h2>
+<p>Quando precisar combinar condições, use o SOMASES. Repare que a ordem dos argumentos é diferente: <b>aqui o intervalo de soma vem primeiro</b>.</p>
+<pre>=SOMASES(intervalo_soma; intervalo_critérios1; critério1; [intervalo_critérios2; critério2]; ...)</pre>
+<h3>Exemplo 4: vendedor e região</h3>
+<p>Somar as vendas da Maria na região Sul:</p>
+<pre>=SOMASES(C2:C100; A2:A100; "Maria"; B2:B100; "Sul")</pre>
+<p>O SOMASES funciona como um "E": só entram na soma as linhas que atendem a <b>todos</b> os critérios.</p>
+<h3>Exemplo 5: somar por período</h3>
+<p>Com as datas na coluna D, some o que foi vendido em março de 2026 usando duas condições de data:</p>
+<pre>=SOMASES(C2:C100; D2:D100; "&gt;="&amp;DATA(2026;3;1); D2:D100; "&lt;="&amp;DATA(2026;3;31))</pre>
+<p>Dica: o intervalo de datas pode ser repetido quantas vezes precisar, uma para cada critério.</p>
+<h2>E para somar com "OU"?</h2>
+<p>O SOMASES não faz "OU" sozinho. Se você quer somar Maria <b>ou</b> João, some dois SOMASE:</p>
+<pre>=SOMASE(A2:A100; "Maria"; C2:C100) + SOMASE(A2:A100; "João"; C2:C100)</pre>
+<h2>SOMASE ou SOMASES: qual usar?</h2>
+<table><tr><th>Situação</th><th>Função</th></tr>
+<tr><td>Um critério só</td><td><code>SOMASE</code> ou <code>SOMASES</code></td></tr>
+<tr><td>Dois ou mais critérios</td><td><code>SOMASES</code></td></tr>
+<tr><td>Quer um padrão que funcione sempre</td><td><code>SOMASES</code> (com um critério também funciona)</td></tr></table>
+<p>Se você usa sempre o SOMASES, só precisa decorar uma ordem de argumentos.</p>
+<h2>Erros mais comuns</h2>
+<ul>
+<li><b>Intervalos de tamanhos diferentes:</b> no SOMASES, todos os intervalos precisam ter o mesmo número de linhas. Senão aparece <code>#VALOR!</code>.</li>
+<li><b>Esquecer as aspas no operador:</b> <code>&gt;1000</code> sem aspas dá erro. O certo é <code>"&gt;1000"</code>.</li>
+<li><b>Misturar a ordem dos argumentos:</b> no SOMASE o intervalo de soma é o último; no SOMASES é o primeiro.</li>
+<li><b>Números salvos como texto:</b> valores alinhados à esquerda e com um triângulo verde no canto costumam ser texto e não são somados. Converta-os para número.</li>
+<li><b>Espaços extras no nome:</b> "Maria " (com espaço no final) não é igual a "Maria". Limpe os dados com a função <code>ARRUMAR</code> se necessário.</li>
+<li><b>Usar vírgula no lugar de ponto e vírgula:</b> no Excel em português, o separador de argumentos é <code>;</code>.</li>
+</ul>
+<h2>Passo a passo rápido</h2>
+<ol>
+<li>Organize os dados em colunas, com um cabeçalho em cada uma.</li>
+<li>Clique na célula onde o total vai aparecer e digite <code>=SOMASE(</code> ou <code>=SOMASES(</code>.</li>
+<li>Selecione a coluna do critério (ou, no SOMASES, comece pela coluna dos valores).</li>
+<li>Digite o critério entre aspas ou aponte para uma célula.</li>
+<li>Selecione a coluna dos valores a somar, feche o parêntese e aperte <kbd>Enter</kbd>.</li>
+</ol>
+<p>Para não precisar ajustar o intervalo quando entrarem novas linhas, transforme a lista em tabela com <kbd>Ctrl</kbd> + <kbd>T</kbd>: as fórmulas passam a acompanhar o crescimento dos dados. E se você precisa de totais por vendedor, mês e região ao mesmo tempo, uma tabela dinâmica costuma ser mais rápida do que montar várias fórmulas.</p>
+<div class="cta"><b>Quer aprender Excel, Word e PowerPoint do básico ao avançado?</b><br>Um curso online completo, com 90 horas de aulas práticas, certificado e acesso vitalício, avaliado com 4,8 estrelas por alunos na Hotmart.<br><a class="btn" href="https://go.hotmart.com/I108693518V" rel="sponsored nofollow noopener" target="_blank">Ver o curso de Pacote Office →</a></div>
+<h2>Leia também</h2>
+<p><a href="funcao-se-excel.html">Função SE no Excel</a> · <a href="tabela-dinamica-excel-passo-a-passo.html">Tabela dinâmica passo a passo</a> · <a href="como-fazer-procv-no-excel.html">Como fazer PROCV</a></p>
+
+</div></main>
+<footer><div class="in"><a href="sobre.html">Sobre</a><a href="aviso-de-afiliado.html">Aviso de afiliado</a><a href="privacidade.html">Privacidade</a><p>© 2026 Excel na Prática · site independente, sem vínculo com a Microsoft.</p></div></footer>
+</body></html>

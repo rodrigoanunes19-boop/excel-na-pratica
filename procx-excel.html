@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROCX no Excel: passo a passo com exemplos | Excel na Prática</title><meta name="description" content="Aprenda a usar a função PROCX no Excel: sintaxe, exemplos de escritório, busca para a esquerda, valor não encontrado e erros comuns."><link rel="canonical" href="https://rodrigoanunes19-boop.github.io/excel-na-pratica/procx-excel.html"><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="in"><a class="logo" href="index.html">Excel<span>na Prática</span></a>
+<nav><a href="como-fazer-procv-no-excel.html">PROCV</a><a href="tabela-dinamica-excel-passo-a-passo.html">Tabela dinâmica</a><a href="atalhos-do-excel.html">Atalhos</a><a href="curso-pacote-office-online-vale-a-pena.html">Cursos</a></nav></div></header>
+<main><div class="in">
+<h1>PROCX no Excel: passo a passo para substituir o PROCV</h1>
+<p class="meta">Atualizado em novembro de 2026 · 7 min de leitura</p>
+<p class="disc">Este site tem links de afiliado: se você comprar um curso por eles, podemos receber uma comissão, sem custo extra para você. Isso não muda o conteúdo dos tutoriais. <a href="aviso-de-afiliado.html">Saiba mais</a>.</p>
+<div class="box"><b>Resumo:</b> o <code>PROCX</code> procura um valor em uma coluna e devolve o resultado correspondente de outra coluna, em qualquer posição. Exemplo: <code>=PROCX(F2; A2:A100; C2:C100)</code>. Ele resolve as maiores limitações do PROCV.</div>
+<h2>O que é o PROCX</h2>
+<p>O PROCX é a função de busca mais moderna do Excel. Ela faz o mesmo trabalho do PROCV, mas sem a obrigação de a coluna de busca ser a primeira da tabela e sem precisar contar o número da coluna de resultado. Ele está disponível no Microsoft 365 e nas versões mais recentes do Excel (como o Excel 2021). Em versões antigas, como Excel 2016 e 2019, a função não existe e você deve continuar usando o PROCV.</p>
+<h2>Sintaxe</h2>
+<pre>=PROCX(valor_procurado; matriz_procurada; matriz_retorno; [se_não_encontrado]; [modo_correspondência]; [modo_pesquisa])</pre>
+<table><tr><th>Argumento</th><th>O que é</th></tr>
+<tr><td><b>valor_procurado</b></td><td>O que você quer encontrar, como um código ou nome.</td></tr>
+<tr><td><b>matriz_procurada</b></td><td>A coluna onde o Excel vai procurar.</td></tr>
+<tr><td><b>matriz_retorno</b></td><td>A coluna com o resultado que você quer receber.</td></tr>
+<tr><td><b>se_não_encontrado</b></td><td>(opcional) Texto a mostrar quando não achar nada.</td></tr>
+<tr><td><b>modo_correspondência</b></td><td>(opcional) 0 = exata (padrão); -1 = exata ou o próximo menor; 1 = exata ou o próximo maior; 2 = com coringas.</td></tr>
+<tr><td><b>modo_pesquisa</b></td><td>(opcional) 1 = do início para o fim (padrão); -1 = do fim para o início.</td></tr></table>
+<p>Na maioria dos casos, só os três primeiros argumentos bastam.</p>
+<h2>Exemplo 1: buscar o preço de um produto</h2>
+<p>Você tem uma tabela de produtos com o código na coluna A, o nome na coluna B e o preço na coluna C. Em F2 você digita o código e quer ver o preço:</p>
+<pre>=PROCX(F2; A2:A100; C2:C100)</pre>
+<p>Passo a passo:</p>
+<ol>
+<li>Clique na célula do resultado (por exemplo, G2) e digite <code>=PROCX(</code>.</li>
+<li>Clique na célula com o código a procurar (F2) e digite <code>;</code>.</li>
+<li>Selecione a coluna dos códigos (A2:A100) e digite <code>;</code>.</li>
+<li>Selecione a coluna dos preços (C2:C100), feche o parêntese e aperte <kbd>Enter</kbd>.</li>
+</ol>
+<p>Como a busca exata é o padrão, não é preciso informar nada além disso. No PROCV, esquecer o <code>FALSO</code> no final era uma fonte clássica de erro.</p>
+<h2>Exemplo 2: buscar para a esquerda</h2>
+<p>No PROCV, a coluna de busca precisa ser a primeira. No PROCX não. Se o nome estiver na coluna B e o código na coluna A, e você quiser descobrir o código a partir do nome:</p>
+<pre>=PROCX(F2; B2:B100; A2:A100)</pre>
+<p>Sem truques, sem reorganizar a planilha.</p>
+<h2>Exemplo 3: mensagem personalizada quando não encontrar</h2>
+<p>Com o PROCV era comum envolver tudo em <code>SEERRO</code>. No PROCX existe um argumento próprio:</p>
+<pre>=PROCX(F2; A2:A100; C2:C100; "Código não cadastrado")</pre>
+<p>Se o código não existir, aparece o texto em vez do erro <code>#N/D</code>.</p>
+<h2>Exemplo 4: devolver várias colunas de uma vez</h2>
+<p>Se a matriz de retorno tiver mais de uma coluna, o PROCX devolve todas elas lado a lado. Para trazer nome e preço juntos:</p>
+<pre>=PROCX(F2; A2:A100; B2:C100)</pre>
+<p>No Microsoft 365, o resultado "derrama" nas células ao lado automaticamente. Deixe essas células vazias, senão aparece o erro <code>#DESPEJAR!</code>.</p>
+<h2>Exemplo 5: faixas de valores (comissão ou desconto)</h2>
+<p>Suponha uma tabela de comissão: vendas a partir de 0 pagam 2%, a partir de 5.000 pagam 4% e a partir de 10.000 pagam 6%. Use o modo de correspondência <code>-1</code> (exata ou o próximo menor):</p>
+<pre>=PROCX(F2; A2:A4; B2:B4; ; -1)</pre>
+<p>Para uma venda de R$ 7.300, o resultado é 4%. Repare no argumento vazio entre os dois <code>;</code>: ele pula o "se não encontrado".</p>
+<h2>Exemplo 6: achar o último registro</h2>
+<p>Com o modo de pesquisa <code>-1</code>, o Excel procura de baixo para cima. Isso serve para achar a compra mais recente de um cliente:</p>
+<pre>=PROCX(F2; A2:A100; C2:C100; "Sem compras"; 0; -1)</pre>
+<h2>PROCV x PROCX</h2>
+<table><tr><th>Característica</th><th>PROCV</th><th>PROCX</th></tr>
+<tr><td>Busca para a esquerda</td><td>Não</td><td>Sim</td></tr>
+<tr><td>Número da coluna</td><td>Precisa contar</td><td>Não precisa, você seleciona a coluna</td></tr>
+<tr><td>Correspondência padrão</td><td>Aproximada</td><td>Exata</td></tr>
+<tr><td>Mensagem se não achar</td><td>Precisa de SEERRO</td><td>Argumento próprio</td></tr>
+<tr><td>Quebra ao inserir coluna</td><td>Pode quebrar</td><td>Não quebra</td></tr>
+<tr><td>Disponível em versões antigas</td><td>Sim</td><td>Não</td></tr></table>
+<h2>Erros mais comuns</h2>
+<ul>
+<li><b>#N/D:</b> o valor não existe na coluna de busca. Confira se há espaços extras (use <code>ARRUMAR</code>) e se o código está como número em um lugar e texto no outro.</li>
+<li><b>#VALOR!:</b> a matriz procurada e a matriz de retorno têm tamanhos diferentes. As duas precisam ter o mesmo número de linhas.</li>
+<li><b>#NOME?:</b> sua versão do Excel não tem o PROCX. Use o PROCV ou o <code>ÍNDICE</code> com <code>CORRESP</code>.</li>
+<li><b>#DESPEJAR!:</b> há algo nas células onde o resultado precisa se espalhar. Limpe-as.</li>
+<li><b>Vírgula no lugar de ponto e vírgula:</b> no Excel em português, o separador é <code>;</code>.</li>
+<li><b>Intervalos que não se movem:</b> ao copiar a fórmula para baixo, fixe as colunas com <kbd>F4</kbd>, como em <code>$A$2:$A$100</code>.</li>
+</ul>
+<h2>Vale a pena trocar o PROCV pelo PROCX?</h2>
+<p>Se você e quem recebe suas planilhas usam versões atuais do Excel, sim: a fórmula fica mais curta, mais segura e mais fácil de ler. Se a planilha será aberta em computadores com versões antigas, o PROCV ainda é a escolha mais compatível. Em processos seletivos, saber os dois é um bom diferencial.</p>
+<div class="cta"><b>Quer aprender Excel, Word e PowerPoint do básico ao avançado?</b><br>Um curso online completo, com 90 horas de aulas práticas, certificado e acesso vitalício, avaliado com 4,8 estrelas por alunos na Hotmart.<br><a class="btn" href="https://go.hotmart.com/I108693518V" rel="sponsored nofollow noopener" target="_blank">Ver o curso de Pacote Office →</a></div>
+<h2>Leia também</h2>
+<p><a href="como-fazer-procv-no-excel.html">Como fazer PROCV</a> · <a href="funcao-se-excel.html">Função SE no Excel</a> · <a href="somase-somases-excel.html">SOMASE e SOMASES</a></p>
+
+</div></main>
+<footer><div class="in"><a href="sobre.html">Sobre</a><a href="aviso-de-afiliado.html">Aviso de afiliado</a><a href="privacidade.html">Privacidade</a><p>© 2026 Excel na Prática · site independente, sem vínculo com a Microsoft.</p></div></footer>
+</body></html>
